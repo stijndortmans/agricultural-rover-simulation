@@ -63,20 +63,20 @@ while true; do
 
   case "$key" in
     w)
-  echo "Forward fast"
-  set_motion 0.90 0.0
+  echo "Forward"
+  set_motion 0.30 0.0
   ;;
 s)
-  echo "Backward fast"
-  set_motion -0.90 0.0
+  echo "Backward"
+  set_motion -0.30 0.0
   ;;
 a)
-  echo "Left turn fast"
-  set_motion 0.45 1.10
+  echo "Left turn"
+  set_motion 0.15 1.0
   ;;
 d)
-  echo "Right turn fast"
-  set_motion 0.45 -1.10
+  echo "Right turn"
+  set_motion 0.15 -1.0
   ;;
     x)
       echo "STOP"

@@ -101,7 +101,7 @@ def generate_launch_description():
                     '--req',
                     'sdf_filename: "' + rover_model +
                     '", name: "wave_rover", '
-                    'pose: {position: {x: -8, y: -8, z: 0.10}, '
+                    'pose: {position: {x: -8, y: -8, z: 0.02}, '
                     'orientation: {x: 0, y: 0, z: 0, w: 1}}'
                 ],
                 output='screen',
@@ -145,9 +145,9 @@ def generate_launch_description():
         package='tf2_ros',
         executable='static_transform_publisher',
         arguments=[
-            '--x', '0.45',
+            '--x', '0',
             '--y', '0',
-            '--z', '1.20',
+            '--z', '0.20',
             '--roll', '0',
             '--pitch', '0',
             '--yaw', '0',

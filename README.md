@@ -60,13 +60,17 @@ What was changed to make it work:
 
 - Added empty `config/` and `rviz/` folders. The CMake files install them, but git does not store empty folders, so the build failed.
 - The chassis and LiDAR meshes pointed to a file path on the original PC, so they were invisible. They now use `model://rover_description/meshes/...` and the launch file adds that path for Gazebo.
-- The side grip of the wheels (`mu2`) went from 5.0 to 0.5. With 5.0 the rover could not skid-steer: a turn command only moved it backward or forward.
+- The rover is now the size of the real WAVE ROVER. Waveshare lists 194 x 168 x 100 mm, 80 mm wheels and 42.5 mm wide tyres. The Fusion 360 meshes were exported 10 times too big, so they now use scale 0.0001. The wheels, wheel track (0.1255 m), wheelbase (0.114 m), collision box, mass and inertia follow the spec sheet. The mass is 1.1 kg: the rover with a Raspberry Pi 5 and a RealSense D455 on top.
+- The LiDAR sits in the middle at 0.20 m, the same height as the rover mount in the lab code. The static TF in the launch file now matches the sensor (it was 0.45 m forward and 1.20 m up). The minimum range is 0.10 m, like the Livox Mid-360.
+- The wheels have high grip along the rolling direction (6.0) and low grip sideways (0.5). `fdir1` points along the wheel axle, so the grip turns with the wheels. Before, the grip was fixed to the world axes: the rover could not turn at all when it faced along the y axis.
+- `rover_keys.sh` drives slower: 0.3 m/s straight, turns at 1.0 rad/s.
 - The runtime dependencies are now in `package.xml`, so `rosdep` installs them.
 
 Known issues:
 
-- The model is about 10 times the size of the real WAVE ROVER (wheels 0.92 m across, LiDAR at 1.2 m height). The Fusion 360 meshes are probably exported in the wrong unit.
-- Turning works but is slow, and the rover slides sideways while turning.
+- The sim turns at the full commanded rate. The real rover slips more (its driver uses an effective track width of 0.30 m instead of 0.1255 m), so the sideways grip still needs tuning against the real rover.
+- When the rover spins on the spot, its middle drifts a few cm.
+- The chassis mesh is about 5% bigger than the spec sheet. That is only the looks: the physics follows the spec.
 
 ## Repository Structure
 
@@ -188,7 +192,7 @@ The rover is currently spawned near:
 ```text
 x = -8
 y = -8
-z = 0.10
+z = 0.02
 ```
 
 ## Running Gazebo Manually

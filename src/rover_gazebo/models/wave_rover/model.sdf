@@ -15,13 +15,13 @@
       <pose>0 0 0 0 0 0</pose>
 
       <inertial>
-        <pose>0 0 0.65 0 0 0</pose>
-        <mass>25.0</mass>
+        <pose>0 0 0.065 0 0 0</pose>
+        <mass>0.9</mass>
 
         <inertia>
-          <ixx>4.0</ixx>
-          <iyy>4.0</iyy>
-          <izz>4.0</izz>
+          <ixx>0.00126</ixx>
+          <iyy>0.00219</iyy>
+          <izz>0.00291</izz>
 
           <ixy>0</ixy>
           <ixz>0</ixz>
@@ -34,11 +34,11 @@
 
       <collision name="base_collision">
 
-        <pose>0 0 0.78 0 0 0</pose>
+        <pose>0 0 0.065 0 0 0</pose>
 
         <geometry>
           <box>
-            <size>1.55 1.15 0.35</size>
+            <size>0.160 0.115 0.060</size>
           </box>
         </geometry>
 
@@ -67,7 +67,7 @@
               model://rover_description/meshes/chassis.stl
             </uri>
 
-            <scale>0.001 0.001 0.001</scale>
+            <scale>0.0001 0.0001 0.0001</scale>
 
           </mesh>
         </geometry>
@@ -90,7 +90,7 @@
               model://rover_description/meshes/lidar_sensor.stl
             </uri>
 
-            <scale>0.001 0.001 0.001</scale>
+            <scale>0.0001 0.0001 0.0001</scale>
 
           </mesh>
         </geometry>
@@ -105,7 +105,7 @@
       <sensor name="front_lidar" type="gpu_lidar">
 
         <!-- Position of laser scanner relative to base_link -->
-        <pose>0 0 1.20 0 0 0</pose>
+        <pose>0 0 0.20 0 0 0</pose>
 
         <!-- Gazebo LiDAR topic -->
         <topic>/scan</topic>
@@ -139,7 +139,7 @@
 
           <range>
 
-            <min>0.15</min>
+            <min>0.10</min>
 
             <max>12.0</max>
 
@@ -179,17 +179,17 @@
 
     <link name="front_left_wheel">
 
-      <pose>0.57 0.665 0.46 1.5708 0 0</pose>
+      <pose>0.057 0.06275 0.040 1.5708 0 0</pose>
 
       <inertial>
 
-        <mass>2.5</mass>
+        <mass>0.05</mass>
 
         <inertia>
 
-          <ixx>0.25</ixx>
-          <iyy>0.25</iyy>
-          <izz>0.25</izz>
+          <ixx>0.0000275</ixx>
+          <iyy>0.0000275</iyy>
+          <izz>0.00004</izz>
 
           <ixy>0</ixy>
           <ixz>0</ixz>
@@ -206,9 +206,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -221,8 +221,9 @@
 
             <ode>
 
-              <mu>6.0</mu>
-              <mu2>0.5</mu2>
+              <mu>0.5</mu>
+              <mu2>6.0</mu2>
+              <fdir1>0 0 1</fdir1>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -259,9 +260,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -287,18 +288,18 @@
 
     <link name="front_right_wheel">
 
-      <pose>0.57 -0.665 0.46 1.5708 0 0</pose>
+      <pose>0.057 -0.06275 0.040 1.5708 0 0</pose>
 
 
       <inertial>
 
-        <mass>2.5</mass>
+        <mass>0.05</mass>
 
         <inertia>
 
-          <ixx>0.25</ixx>
-          <iyy>0.25</iyy>
-          <izz>0.25</izz>
+          <ixx>0.0000275</ixx>
+          <iyy>0.0000275</iyy>
+          <izz>0.00004</izz>
 
           <ixy>0</ixy>
           <ixz>0</ixz>
@@ -315,9 +316,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -330,8 +331,9 @@
 
             <ode>
 
-              <mu>6.0</mu>
-              <mu2>0.5</mu2>
+              <mu>0.5</mu>
+              <mu2>6.0</mu2>
+              <fdir1>0 0 1</fdir1>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -368,9 +370,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -396,18 +398,18 @@
 
     <link name="rear_left_wheel">
 
-      <pose>-0.57 0.665 0.46 1.5708 0 0</pose>
+      <pose>-0.057 0.06275 0.040 1.5708 0 0</pose>
 
 
       <inertial>
 
-        <mass>2.5</mass>
+        <mass>0.05</mass>
 
         <inertia>
 
-          <ixx>0.25</ixx>
-          <iyy>0.25</iyy>
-          <izz>0.25</izz>
+          <ixx>0.0000275</ixx>
+          <iyy>0.0000275</iyy>
+          <izz>0.00004</izz>
 
           <ixy>0</ixy>
           <ixz>0</ixz>
@@ -424,9 +426,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -439,8 +441,9 @@
 
             <ode>
 
-              <mu>6.0</mu>
-              <mu2>0.5</mu2>
+              <mu>0.5</mu>
+              <mu2>6.0</mu2>
+              <fdir1>0 0 1</fdir1>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -477,9 +480,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -505,18 +508,18 @@
 
     <link name="rear_right_wheel">
 
-      <pose>-0.57 -0.665 0.46 1.5708 0 0</pose>
+      <pose>-0.057 -0.06275 0.040 1.5708 0 0</pose>
 
 
       <inertial>
 
-        <mass>2.5</mass>
+        <mass>0.05</mass>
 
         <inertia>
 
-          <ixx>0.25</ixx>
-          <iyy>0.25</iyy>
-          <izz>0.25</izz>
+          <ixx>0.0000275</ixx>
+          <iyy>0.0000275</iyy>
+          <izz>0.00004</izz>
 
           <ixy>0</ixy>
           <ixz>0</ixz>
@@ -533,9 +536,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -548,8 +551,9 @@
 
             <ode>
 
-              <mu>6.0</mu>
-              <mu2>0.5</mu2>
+              <mu>0.5</mu>
+              <mu2>6.0</mu2>
+              <fdir1>0 0 1</fdir1>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -586,9 +590,9 @@
 
           <cylinder>
 
-            <radius>0.46</radius>
+            <radius>0.040</radius>
 
-            <length>0.545</length>
+            <length>0.0425</length>
 
           </cylinder>
 
@@ -635,9 +639,9 @@
 
         <dynamics>
 
-          <damping>0.3</damping>
+          <damping>0.001</damping>
 
-          <friction>0.15</friction>
+          <friction>0.0005</friction>
 
         </dynamics>
 
@@ -668,9 +672,9 @@
 
         <dynamics>
 
-          <damping>0.3</damping>
+          <damping>0.001</damping>
 
-          <friction>0.15</friction>
+          <friction>0.0005</friction>
 
         </dynamics>
 
@@ -701,9 +705,9 @@
 
         <dynamics>
 
-          <damping>0.3</damping>
+          <damping>0.001</damping>
 
-          <friction>0.15</friction>
+          <friction>0.0005</friction>
 
         </dynamics>
 
@@ -734,9 +738,9 @@
 
         <dynamics>
 
-          <damping>0.3</damping>
+          <damping>0.001</damping>
 
-          <friction>0.15</friction>
+          <friction>0.0005</friction>
 
         </dynamics>
 
@@ -768,9 +772,9 @@
       <right_joint>front_right_wheel_joint</right_joint>
       <right_joint>rear_right_wheel_joint</right_joint>
 
-      <wheel_separation>1.33</wheel_separation>
+      <wheel_separation>0.1255</wheel_separation>
 
-      <wheel_radius>0.46</wheel_radius>
+      <wheel_radius>0.040</wheel_radius>
 
       <odom_publish_frequency>50</odom_publish_frequency>
 
