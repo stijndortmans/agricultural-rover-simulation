@@ -43,10 +43,16 @@ def generate_launch_description():
         ''
     )
 
+    # The rover model uses model://rover_description/meshes/...
+    # so Gazebo also needs the folder that holds the rover_description share.
+    description_path = os.path.dirname(
+        get_package_share_directory('rover_description')
+    )
+
     models_path = os.path.join(
         pkg_rover_gazebo,
         'models'
-    )
+    ) + ':' + description_path
 
     if gz_resource_path:
         gz_resource_path = models_path + ':' + gz_resource_path

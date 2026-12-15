@@ -64,7 +64,7 @@
           <mesh>
 
             <uri>
-              file:///home/rasoolbuksh/rover_ws/src/rover_description/meshes/chassis.stl
+              model://rover_description/meshes/chassis.stl
             </uri>
 
             <scale>0.001 0.001 0.001</scale>
@@ -87,7 +87,7 @@
           <mesh>
 
             <uri>
-              file:///home/rasoolbuksh/rover_ws/src/rover_description/meshes/lidar_sensor.stl
+              model://rover_description/meshes/lidar_sensor.stl
             </uri>
 
             <scale>0.001 0.001 0.001</scale>
@@ -222,7 +222,7 @@
             <ode>
 
               <mu>6.0</mu>
-              <mu2>5.0</mu2>
+              <mu2>0.5</mu2>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -331,7 +331,7 @@
             <ode>
 
               <mu>6.0</mu>
-              <mu2>5.0</mu2>
+              <mu2>0.5</mu2>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -440,7 +440,7 @@
             <ode>
 
               <mu>6.0</mu>
-              <mu2>5.0</mu2>
+              <mu2>0.5</mu2>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>
@@ -549,7 +549,7 @@
             <ode>
 
               <mu>6.0</mu>
-              <mu2>5.0</mu2>
+              <mu2>0.5</mu2>
 
               <slip1>0.0</slip1>
               <slip2>0.0</slip2>

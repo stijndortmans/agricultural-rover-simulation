@@ -32,6 +32,42 @@ The simulation was developed inside an Ubuntu virtual machine.
 
 > Note: ROS 2 Rolling is a continuously updated ROS distribution. Package availability may change over time.
 
+## Running on Ubuntu 22.04 with ROS 2 Humble
+
+Tested on 15 Dec 2026 on Ubuntu 22.04, ROS 2 Humble and Gazebo Harmonic (gz-sim 8.15).
+
+Humble normally comes with Gazebo Fortress. For Harmonic you need the Harmonic version of the ROS bridge. Do not install `ros-humble-ros-gz`, that one is for Fortress and clashes with it.
+
+```bash
+sudo apt install ros-humble-ros-gzharmonic
+```
+
+Clone, build and run:
+
+```bash
+git clone https://github.com/stijndortmans/agricultural-rover-simulation.git ~/rover_ws
+cd ~/rover_ws
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch rover_gazebo agri_sim.launch.py
+```
+
+Drive it with `./src/rover_gazebo/scripts/rover_keys.sh` from `~/rover_ws`.
+
+What was changed to make it work:
+
+- Added empty `config/` and `rviz/` folders. The CMake files install them, but git does not store empty folders, so the build failed.
+- The chassis and LiDAR meshes pointed to a file path on the original PC, so they were invisible. They now use `model://rover_description/meshes/...` and the launch file adds that path for Gazebo.
+- The side grip of the wheels (`mu2`) went from 5.0 to 0.5. With 5.0 the rover could not skid-steer: a turn command only moved it backward or forward.
+- The runtime dependencies are now in `package.xml`, so `rosdep` installs them.
+
+Known issues:
+
+- The model is about 10 times the size of the real WAVE ROVER (wheels 0.92 m across, LiDAR at 1.2 m height). The Fusion 360 meshes are probably exported in the wrong unit.
+- Turning works but is slow, and the rover slides sideways while turning.
+
 ## Repository Structure
 
 ```text
@@ -200,7 +236,7 @@ Gazebo must be able to locate the rover model.
 If required, set the model resource path with:
 
 ```bash
-export GZ_SIM_RESOURCE_PATH=$HOME/rover_ws/src/rover_gazebo/models:$GZ_SIM_RESOURCE_PATH
+export GZ_SIM_RESOURCE_PATH=$HOME/rover_ws/src/rover_gazebo/models:$HOME/rover_ws/src:$GZ_SIM_RESOURCE_PATH
 ```
 
 ## Dependencies
